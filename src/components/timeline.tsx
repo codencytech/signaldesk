@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type ActionItem = {
   title: string;
@@ -92,6 +92,15 @@ export default function Timeline() {
           actions: updatedActions,
         }),
       });
+
+      pendo.track("task_completed", {
+        conversationId,
+        taskTitle: action.title.substring(0, 200),
+        taskPriority: action.priority,
+        actionIndex,
+        totalActions: target.actions.length,
+        completedActions: updatedActions.filter((a) => a.completed).length,
+      });
     } catch (error) {
       console.error(error);
     }
@@ -122,6 +131,31 @@ export default function Timeline() {
       return item.actions?.some((action) => !action.completed);
     });
   }, [items, search, filter]);
+
+  const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (!search.trim()) return;
+
+    if (searchTimerRef.current) {
+      clearTimeout(searchTimerRef.current);
+    }
+
+    searchTimerRef.current = setTimeout(() => {
+      pendo.track("timeline_searched", {
+        searchQuery: search.substring(0, 200),
+        filterType: filter,
+        resultsCount: filteredItems.length,
+        totalConversations: items.length,
+      });
+    }, 800);
+
+    return () => {
+      if (searchTimerRef.current) {
+        clearTimeout(searchTimerRef.current);
+      }
+    };
+  }, [search, filter, filteredItems.length, items.length]);
 
   function priorityClasses(priority: string) {
     if (priority === "high") {
