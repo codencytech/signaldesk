@@ -11,27 +11,27 @@ export default async function AnalyticsPage() {
   const items = data ?? [];
 
   const allActions = items.flatMap(
-    (item) => item.actions ?? []
+    (item) => item.actions ?? [],
   );
 
   const totalTasks = allActions.length;
 
   const completedTasks = allActions.filter(
-    (a) => a.completed
+    (a) => a.completed,
   ).length;
 
   const pendingTasks = totalTasks - completedTasks;
 
   const urgentTasks = allActions.filter(
-    (a) => a.priority === "high"
+    (a) => a.priority === "high",
   ).length;
 
   const mediumTasks = allActions.filter(
-    (a) => a.priority === "medium"
+    (a) => a.priority === "medium",
   ).length;
 
   const lowTasks = allActions.filter(
-    (a) => a.priority === "low"
+    (a) => a.priority === "low",
   ).length;
 
   const completionRate =
@@ -39,15 +39,10 @@ export default async function AnalyticsPage() {
       ? Math.round((completedTasks / totalTasks) * 100)
       : 0;
 
-  const productivityScore =
-    Math.min(
-      100,
-      completionRate +
-        Math.max(
-          0,
-          20 - urgentTasks
-        )
-    );
+  const productivityScore = Math.min(
+    100,
+    completionRate + Math.max(0, 20 - urgentTasks),
+  );
 
   const badge =
     productivityScore >= 90
@@ -58,173 +53,260 @@ export default async function AnalyticsPage() {
           ? "On Track"
           : "Needs Attention";
 
+  const riskLevel =
+    urgentTasks > 15
+      ? "Critical"
+      : urgentTasks > 8
+        ? "High"
+        : urgentTasks > 3
+          ? "Medium"
+          : "Low";
+
   return (
-    <main className="min-h-screen bg-zinc-950 p-8 text-white">
-      <div className="mx-auto max-w-7xl">
-        <h1 className="mb-2 text-4xl font-bold">
-          Productivity Analytics
-        </h1>
+    <main className="min-h-screen bg-black text-white">
+      <div className="mx-auto max-w-7xl px-6 py-10">
+        {/* HERO */}
+        <div className="overflow-hidden rounded-[36px] border border-white/10 bg-gradient-to-br from-cyan-500/10 via-blue-500/10 to-violet-500/10 p-8">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="text-sm uppercase tracking-[0.35em] text-cyan-400">
+                SignalDesk Intelligence
+              </p>
 
-        <p className="mb-10 text-zinc-400">
-          AI-powered insights into your work,
-          progress and execution.
-        </p>
+              <h1 className="mt-3 text-5xl font-bold">
+                Executive Analytics
+              </h1>
 
-        <div className="grid gap-6 md:grid-cols-5">
-          <Card
+              <p className="mt-4 max-w-2xl text-zinc-400">
+                Real-time AI productivity intelligence generated from your
+                conversations, action items and execution performance.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-cyan-500/20 bg-cyan-500/10 px-8 py-6">
+              <p className="text-sm text-cyan-300">
+                AI Productivity Score
+              </p>
+
+              <h2 className="mt-2 text-6xl font-bold text-white">
+                {productivityScore}
+              </h2>
+
+              <p className="mt-2 text-cyan-300">
+                {badge}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* KPI CARDS */}
+        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
+          <AnalyticsCard
             title="Total Tasks"
             value={totalTasks}
+            color="cyan"
           />
 
-          <Card
+          <AnalyticsCard
             title="Completed"
             value={completedTasks}
+            color="green"
           />
 
-          <Card
+          <AnalyticsCard
             title="Pending"
             value={pendingTasks}
+            color="yellow"
           />
 
-          <Card
-            title="Urgent"
+          <AnalyticsCard
+            title="High Priority"
             value={urgentTasks}
+            color="red"
           />
 
-          <Card
-            title="Productivity"
-            value={`${productivityScore}`}
+          <AnalyticsCard
+            title="Conversations"
+            value={items.length}
+            color="violet"
           />
         </div>
 
-        <div className="mt-8 rounded-3xl border border-zinc-800 bg-zinc-900 p-6">
-          <div className="flex items-center justify-between">
+        {/* MAIN GRID */}
+        <div className="mt-8 grid gap-6 lg:grid-cols-3">
+          {/* COMPLETION */}
+          <div className="rounded-[32px] border border-white/10 bg-white/[0.03] p-6">
             <h2 className="text-xl font-semibold">
-              Completion Progress
+              Completion Health
             </h2>
 
-            <span className="rounded-full bg-green-500/20 px-4 py-2 text-sm text-green-400">
-              {completionRate}%
-            </span>
+            <div className="mt-8 flex justify-center">
+              <div className="relative flex h-44 w-44 items-center justify-center rounded-full border-[12px] border-emerald-500">
+                <div className="text-center">
+                  <div className="text-5xl font-bold">
+                    {completionRate}%
+                  </div>
+
+                  <div className="mt-2 text-sm text-zinc-400">
+                    Completed
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 h-4 overflow-hidden rounded-full bg-zinc-800">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500"
+                style={{
+                  width: `${completionRate}%`,
+                }}
+              />
+            </div>
           </div>
 
-          <div className="mt-6 h-5 w-full rounded-full bg-zinc-800">
-            <div
-              className="h-5 rounded-full bg-green-500"
-              style={{
-                width: `${completionRate}%`,
-              }}
-            />
-          </div>
-        </div>
-
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-3xl border border-zinc-800 bg-zinc-900 p-6">
-            <h2 className="mb-5 text-xl font-semibold">
-              Priority Breakdown
+          {/* PRIORITY */}
+          <div className="rounded-[32px] border border-white/10 bg-white/[0.03] p-6">
+            <h2 className="text-xl font-semibold">
+              Priority Distribution
             </h2>
 
-            <div className="space-y-4">
+            <div className="mt-8 space-y-6">
               <ProgressRow
                 label="High Priority"
                 value={urgentTasks}
                 total={totalTasks}
+                color="bg-red-500"
               />
 
               <ProgressRow
                 label="Medium Priority"
                 value={mediumTasks}
                 total={totalTasks}
+                color="bg-yellow-500"
               />
 
               <ProgressRow
                 label="Low Priority"
                 value={lowTasks}
                 total={totalTasks}
+                color="bg-emerald-500"
               />
             </div>
           </div>
 
-          <div className="rounded-3xl border border-zinc-800 bg-zinc-900 p-6">
-            <h2 className="mb-5 text-xl font-semibold">
-              Achievement Badge
+          {/* RISK */}
+          <div className="rounded-[32px] border border-white/10 bg-white/[0.03] p-6">
+            <h2 className="text-xl font-semibold">
+              Risk Assessment
             </h2>
 
-            <div className="rounded-2xl border border-zinc-700 p-5">
-              <p className="text-2xl font-bold">
-                {badge}
-              </p>
+            <div className="mt-8">
+              <div className="rounded-3xl border border-red-500/20 bg-red-500/10 p-6">
+                <p className="text-sm text-zinc-400">
+                  Current Risk Level
+                </p>
 
-              <p className="mt-3 text-zinc-400">
-                Based on completion rate,
-                pending workload and urgent
-                task handling.
-              </p>
+                <h3 className="mt-2 text-4xl font-bold text-red-300">
+                  {riskLevel}
+                </h3>
+
+                <p className="mt-4 text-sm text-zinc-400">
+                  Based on pending workload and urgent task volume.
+                </p>
+              </div>
+
+              <div className="mt-6 rounded-3xl border border-white/10 p-5">
+                <p className="text-zinc-400">
+                  Achievement Status
+                </p>
+
+                <h3 className="mt-2 text-2xl font-bold">
+                  {badge}
+                </h3>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 rounded-3xl border border-zinc-800 bg-zinc-900 p-6">
-          <h2 className="mb-5 text-xl font-semibold">
-            AI Productivity Insights
-          </h2>
+        {/* AI INSIGHTS */}
+        <div className="mt-8 rounded-[32px] border border-white/10 bg-white/[0.03] p-8">
+          <div className="mb-8 flex items-center justify-between">
+            <h2 className="text-2xl font-semibold">
+              AI Executive Insights
+            </h2>
 
-          <ul className="space-y-4 text-zinc-300">
-            <li>
-              Total conversations processed:
-              {" "}
-              {items.length}
-            </li>
+            <span className="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-4 py-2 text-sm text-cyan-300">
+              Live Intelligence
+            </span>
+          </div>
 
-            <li>
-              Average tasks per conversation:
-              {" "}
-              {items.length
-                ? (
-                    totalTasks /
-                    items.length
-                  ).toFixed(1)
-                : 0}
-            </li>
+          <div className="grid gap-5 md:grid-cols-2">
+            <InsightCard
+              title="Conversations Processed"
+              value={`${items.length}`}
+            />
 
-            <li>
-              Current completion rate:
-              {" "}
-              {completionRate}%
-            </li>
+            <InsightCard
+              title="Average Tasks Per Conversation"
+              value={
+                items.length
+                  ? (totalTasks / items.length).toFixed(1)
+                  : "0"
+              }
+            />
 
-            <li>
-              Urgent workload:
-              {" "}
-              {urgentTasks} tasks
-            </li>
+            <InsightCard
+              title="Completion Rate"
+              value={`${completionRate}%`}
+            />
 
-            <li>
-              Productivity score:
-              {" "}
-              {productivityScore}/100
-            </li>
-          </ul>
+            <InsightCard
+              title="Productivity Score"
+              value={`${productivityScore}/100`}
+            />
+          </div>
         </div>
       </div>
     </main>
   );
 }
 
-function Card({
+function AnalyticsCard({
   title,
   value,
+  color,
 }: {
   title: string;
   value: string | number;
+  color: string;
 }) {
   return (
-    <div className="rounded-3xl border border-zinc-800 bg-zinc-900 p-6">
+    <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-6 transition-all duration-300 hover:-translate-y-1">
       <p className="text-sm text-zinc-500">
         {title}
       </p>
 
-      <p className="mt-2 text-3xl font-bold">
+      <h3 className="mt-3 text-4xl font-bold">
+        {value}
+      </h3>
+    </div>
+  );
+}
+
+function InsightCard({
+  title,
+  value,
+}: {
+  title: string;
+  value: string;
+}) {
+  return (
+    <div className="rounded-3xl border border-white/10 bg-black/20 p-5">
+      <p className="text-sm text-zinc-500">
+        {title}
+      </p>
+
+      <p className="mt-3 text-3xl font-bold text-white">
         {value}
       </p>
     </div>
@@ -235,10 +317,12 @@ function ProgressRow({
   label,
   value,
   total,
+  color,
 }: {
   label: string;
   value: number;
   total: number;
+  color: string;
 }) {
   const percentage =
     total > 0
@@ -249,12 +333,13 @@ function ProgressRow({
     <div>
       <div className="mb-2 flex justify-between">
         <span>{label}</span>
+
         <span>{value}</span>
       </div>
 
-      <div className="h-3 rounded-full bg-zinc-800">
+      <div className="h-4 overflow-hidden rounded-full bg-zinc-800">
         <div
-          className="h-3 rounded-full bg-blue-500"
+          className={`h-full rounded-full ${color}`}
           style={{
             width: `${percentage}%`,
           }}

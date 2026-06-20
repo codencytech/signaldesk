@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SignalDesk AI
 
-## Getting Started
+SignalDesk AI is an intelligent productivity workspace that transforms conversations into structured, actionable work.
 
-First, run the development server:
+The platform analyzes chats, emails, meeting notes, transcripts, and documents, then automatically generates summaries, extracts action items, identifies priorities, highlights risks, and provides AI-powered recommendations.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Why SignalDesk AI?
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Teams spend a significant amount of time reviewing conversations, tracking follow-ups, and organizing work manually. SignalDesk AI reduces that effort by turning unstructured communication into clear actions and insights.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Conversation Analysis
 
-## Learn More
+* Analyze chats, emails, meeting notes, and documents
+* Generate concise AI-powered summaries
+* Identify key discussion points automatically
 
-To learn more about Next.js, take a look at the following resources:
+### Action Extraction
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* Detect tasks and action items
+* Assign priority levels (High, Medium, Low)
+* Track task completion status
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Executive Intelligence
 
-## Deploy on Vercel
+* Generate executive summaries
+* Highlight important insights
+* Provide recommendations based on conversation context
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Productivity Tracking
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* Monitor completed and pending tasks
+* Track overall productivity performance
+* Measure task completion rates
+
+### Analytics Dashboard
+
+* View productivity metrics
+* Analyze priority distribution
+* Monitor workflow performance
+* Track team execution trends
+
+### Timeline Management
+
+* Maintain a history of analyzed conversations
+* Search and filter previous records
+* Track task progress over time
+
+## Technology Stack
+
+### Frontend
+
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+
+### Backend
+
+* Next.js API Routes
+
+### Database
+
+* Supabase
+
+### AI
+
+* Google Gemini
+
+### Deployment
+
+* Vercel
+
+### Product Analytics
+
+* Novus.ai
+
+## How It Works
+
+1. Upload or paste a conversation.
+2. SignalDesk AI analyzes the content.
+3. The system generates:
+
+   * Summary
+   * Action Items
+   * Priority Levels
+   * Key Insights
+   * Suggested Reply
+   * Risk Assessment
+   * Executive Recommendation
+4. Tasks can be tracked and marked as completed.
+5. Analytics update automatically based on progress.
+
+## Who Is It For?
+
+* Product Managers
+* Founders
+* Startup Teams
+* Agencies
+* Project Managers
+* Operations Teams
+* Freelancers
+* Professionals handling large volumes of communication
+
+## Project Goal
+
+The goal of SignalDesk AI is to help individuals and teams spend less time organizing conversations and more time executing meaningful work.
+
+By converting discussions into structured tasks and insights, the platform improves clarity, accountability, and productivity.
+
+## Future Improvements
+
+* Team collaboration features
+* Multi-user workspaces
+* Advanced reporting
+* Calendar integrations
+* Task assignment workflows
+* Real-time notifications
+
+## Built For
+
+Mind the Product presents World Product Day: Everyone Ships Now (2026)
+
+A project focused on helping users turn conversations into actionable outcomes through AI-powered productivity workflows.
