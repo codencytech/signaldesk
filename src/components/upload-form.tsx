@@ -38,6 +38,13 @@ export function UploadForm() {
 
       setConversation(text);
       setIsSaved(false);
+
+      pendo.track("conversation_file_uploaded", {
+        fileName: file.name,
+        fileType: file.name.split(".").pop() ?? "",
+        fileSize: file.size,
+        contentLength: text.length,
+      });
     } catch (error) {
       console.error(error);
     }
@@ -47,6 +54,10 @@ export function UploadForm() {
     if (!suggestedReply) return;
 
     await navigator.clipboard.writeText(suggestedReply);
+
+    pendo.track("suggested_reply_copied", {
+      suggestedReplyLength: suggestedReply.length,
+    });
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -55,6 +66,9 @@ export function UploadForm() {
     if (!conversation.trim()) return;
 
     setIsLoading(true);
+
+    const textLength = conversation.length;
+    const inputSource = fileName ? "file_upload" : "manual_entry";
 
     try {
       const response = await fetch("/api/conversations", {
@@ -85,11 +99,30 @@ export function UploadForm() {
 
       setExecutiveRecommendation(result.executiveRecommendation ?? "");
 
+      pendo.track("conversation_analyzed", {
+        category: result.category ?? "",
+        urgencyScore: result.urgencyScore ?? null,
+        actionsCount: (result.actions ?? []).length,
+        productivityScore: typeof result.productivityScore === "number" ? result.productivityScore : null,
+        riskLevel: result.riskLevel ?? "",
+        keyInsightsCount: (result.keyInsights ?? []).length,
+        textLength,
+        hasSuggestedReply: Boolean(result.suggestedReply),
+        hasExecRecommendation: Boolean(result.executiveRecommendation),
+        inputSource,
+      });
+
       setConversation("");
       setFileName("");
       setIsSaved(true);
     } catch (error) {
       console.error(error);
+
+      pendo.track("conversation_analysis_failed", {
+        errorMessage: error instanceof Error ? error.message.substring(0, 200) : "unknown",
+        textLength,
+        inputSource,
+      });
     } finally {
       setIsLoading(false);
     }
